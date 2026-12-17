@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platypus: put your hobby on the map</title>
+  <meta name="description" content="Platypus is a map of things to do with people who like what you like. Drop a pin for your board-game night, run club or Frisbee in the park, and anyone nearby can join.">
+  <meta name="theme-color" content="#00695C">
+
+  <meta property="og:title" content="Platypus: put your hobby on the map">
+  <meta property="og:description" content="A map-based app for finding and hosting meetups around shared hobbies. Coming to iOS and Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/platypus-icon.png">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Platypus home">
+      <img src="assets/platypus-icon.png" alt="" width="40" height="40">
+      <span>Platypus</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#why">Why we're building it</a></li>
+        <li><a href="#get">Get the app</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO: the page opens on a map, like the app does -->
+    <section class="hero" id="top">
+      <svg class="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="1440" height="900" fill="var(--land)"/>
+        <!-- parks -->
+        <g fill="var(--park)">
+          <path d="M1040 470c60-50 170-60 230-20s70 140 20 190-150 60-220 30-90-150-30-200z"/>
+          <path d="M600 600c50-20 140-10 170 30s0 90-60 100-130-10-140-50 0-60 30-80z"/>
+          <path d="M170 360c40-30 110-20 130 20s-10 80-60 85-100-10-100-45 0-40 30-60z"/>
+          <path d="M380 800c60-30 180-20 210 30s-40 90-120 90-150-30-140-70 20-35 50-50z"/>
+          <path d="M1270 250c40-20 100-10 120 20s-10 60-50 65-90-5-95-35 0-35 25-50z"/>
+          <ellipse cx="940" cy="760" rx="70" ry="40"/>
+          <ellipse cx="80" cy="620" rx="60" ry="34"/>
+        </g>
+        <!-- water: firth along the top, a loch, and a river -->
+        <path fill="var(--water)" d="M0 0H1440V230C1360 250 1300 200 1220 215S1080 280 990 250 880 170 790 175 640 140 540 158 400 120 300 128 140 100 0 118Z"/>
+        <g fill="var(--land)">
+          <rect x="930" y="200" width="18" height="70"/>
+          <rect x="975" y="210" width="44" height="16"/>
+          <rect x="1050" y="222" width="16" height="48"/>
+        </g>
+        <ellipse cx="1210" cy="620" rx="34" ry="14" fill="var(--water)"/>
+        <path fill="none" stroke="var(--water)" stroke-width="7" stroke-linecap="round" d="M-20 520C120 500 210 560 320 520S520 410 640 430 820 350 900 260"/>
+        <!-- major roads -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="var(--road-edge)" stroke-width="18">
+            <path d="M-20 300C300 330 600 300 900 360S1300 420 1460 400"/>
+            <path d="M720 -20C700 200 760 420 700 620S640 900 660 920"/>
+            <path d="M-20 760C300 700 520 720 760 660S1200 560 1460 600"/>
+            <path d="M200 920C260 700 300 500 420 360S560 160 600 140"/>
+          </g>
+          <g stroke="var(--road)" stroke-width="12">
+            <path d="M-20 300C300 330 600 300 900 360S1300 420 1460 400"/>
+            <path d="M720 -20C700 200 760 420 700 620S640 900 660 920"/>
+            <path d="M-20 760C300 700 520 720 760 660S1200 560 1460 600"/>
+            <path d="M200 920C260 700 300 500 420 360S560 160 600 140"/>
+          </g>
+          <!-- minor roads -->
+          <g stroke="var(--road)" stroke-width="5">
+            <path d="M0 440L240 420 480 470 620 520"/>
+            <path d="M100 160L160 300 150 480 90 700"/>
+            <path d="M330 180L380 260 360 420"/>
+            <path d="M840 190L860 300 900 480 860 700 900 900"/>
+            <path d="M1000 260L1020 360 980 470"/>
+            <path d="M1120 230L1160 380 1300 460 1440 470"/>
+            <path d="M760 500L900 480 1060 500"/>
+            <path d="M480 470L520 600 560 760"/>
+            <path d="M1180 900L1200 700 1340 640"/>
+            <path d="M0 860L180 840 400 880"/>
+            <path d="M1300 300L1340 400 1320 560"/>
+            <path d="M560 300L600 420 520 520"/>
+            <path d="M960 600L1080 700 1080 900"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Put your hobby on the map<svg class="pin-stop" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/></svg></h1>
+          <p class="lede">Platypus is a map of things to do with people who like what you like. Drop a pin for your board&#8209;game night, run club or Frisbee in the park, and anyone nearby can join.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how">See how it works</a>
+            <span class="soon">Coming soon to iPhone, iPad and Android</span>
+          </div>
+        </div>
+
+        <figure class="phone hero-phone">
+          <img src="assets/screen-map.webp" width="540" height="1200" alt="The Platypus map screen, showing event pins dotted around Edinburgh.">
+        </figure>
+      </div>
+
+      <!-- Example events. Purely illustrative. -->
+      <ul class="pins" aria-label="Example events on the map">
+        <li class="pin" style="--x:5%;  --y:93%; --d:0">   <span class="dot"></span><span class="chip"><b>Sketching in Dean Village</b><span>Sat, 10:00</span></span></li>
+        <li class="pin" style="--x:43%; --y:14%; --d:1">   <span class="dot"></span><span class="chip"><b>Board games in Leith</b><span>Fri, 19:00</span></span></li>
+        <li class="pin pin-left" style="--x:97%; --y:24%; --d:2"><span class="dot"></span><span class="chip"><b>Sunrise walk up Arthur's Seat</b><span>Sun, 06:30</span></span></li>
+        <li class="pin pin-left" style="--x:97%; --y:72%; --d:3"><span class="dot"></span><span class="chip"><b>Frisbee at the Meadows</b><span>Thu, 15:30</span></span></li>
+        <li class="pin" style="--x:42%; --y:93%; --d:4">   <span class="dot"></span><span class="chip"><b>Beginners' run club</b><span>Wed, 18:00</span></span></li>
+      </ul>
+    </section>
+
+    <!-- HOW IT WORKS: a real sequence, so it's numbered -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <figure class="phone how-phone">
+          <img src="assets/screen-event.webp" width="540" height="1200" loading="lazy" alt="An event opened from the map: Frisbee at the meadows, Thursday 31 December at 3:30pm, open to anyone, with buttons to edit or cancel.">
+        </figure>
+
+        <div>
+          <h2 id="how-title">From a pin to a plan in three steps</h2>
+          <ol class="route">
+            <li>
+              <span class="marker" aria-hidden="true">1</span>
+              <h3>Drop a pin</h3>
+              <p>Pick a spot on the map and give your event a name, a time and a few words about what you'll be doing. Choose whether it's open to anyone.</p>
+            </li>
+            <li>
+              <span class="marker" aria-hidden="true">2</span>
+              <h3>People nearby join</h3>
+              <p>Anyone browsing the map can tap your pin, see what it's about and join. You can see how many people are coming.</p>
+            </li>
+            <li>
+              <span class="marker" aria-hidden="true">3</span>
+              <h3>Meet up</h3>
+              <p>Turn up and do the thing you love with people who love it too. If plans change, edit or cancel the event from the same screen.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY: the two aims -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">Why we're building it</h2>
+        <div class="aims">
+          <article class="aim">
+            <h3>Bringing people together</h3>
+            <p>Plenty of people have a hobby and nobody nearby to share it with. Others would love to try something new but don't know where to start. Platypus shows you who's already doing your thing, a few streets away, and makes joining them as easy as a tap.</p>
+          </article>
+          <article class="aim">
+            <h3>Empowering third spaces</h3>
+            <p>Third spaces are the places that aren't home or work: parks, cafés, libraries, community halls, climbing walls. They're where neighbourhoods get to know each other, and they only thrive when people use them. Every pin on Platypus is a reason to show up somewhere.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY A PLATYPUS: the mascot gets its moment -->
+    <section class="mascot" aria-labelledby="mascot-title">
+      <div class="wrap mascot-grid">
+        <img src="assets/platypus-icon.png" width="512" height="512" loading="lazy" alt="The Platypus mascot: a green platypus with a brown bill and an orange bow tie.">
+        <div>
+          <h2 id="mascot-title">Why a platypus?</h2>
+          <p>A platypus is a little bit of everything: part duck, part otter, part beaver, and somehow it works. Communities are the same. The climber, the knitter, the chess player and the five-a-side regular all belong on the same map.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET THE APP -->
+    <section class="get" id="get" aria-labelledby="get-title">
+      <div class="wrap get-grid">
+        <div>
+          <h2 id="get-title">Made for your pocket</h2>
+          <p>Platypus is an app for phones and tablets on iOS and Android. There's no web or desktop version, because it's meant to be with you when you're out and about.</p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>In development. We'll share download links here when it's ready.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Devices</dt><dd>iPhone, iPad, Android phones and tablets</dd></div>
+          <div><dt>Built with</dt><dd>Flutter</dd></div>
+          <div><dt>Coming next</dt><dd>Accounts and live events powered by Supabase</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top">
+        <img src="assets/platypus-icon.png" alt="" width="32" height="32" loading="lazy">
+        <span>Platypus</span>
+      </a>
+      <p>Bringing people together, one pin at a time.</p>
+      <p class="copy">&copy; <span id="year">2026</span> Platypus</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
